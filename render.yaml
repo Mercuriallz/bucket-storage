@@ -1,0 +1,23 @@
+# Blueprint Render untuk backend NestJS (paket gratis).
+# Render > New > Blueprint > pilih repo ini. Isi variabel yang bertanda sync:false saat diminta.
+services:
+  - type: web
+    name: bucket-storage-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: backend
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: STORAGE_DRIVER
+        value: supabase
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
